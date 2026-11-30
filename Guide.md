@@ -1,9 +1,10 @@
 Để kết nối GitHub với VS Code bản Web (vscode.dev hoặc github.dev), bạn chỉ cần mở repository của mình trên GitHub rồi nhấn phím dấu chấm . trên bàn phím (hoặc đổi .com thành .dev trên thanh địa chỉ).
 
 
+php -S localhost:8000 -t Project1_LandingPage
 
+                                                        **CÁCH CHẠY WEB (KHI index.html)***
 
-                                                        CÁCH CHẠY WEB (KHI index.html)
 -> LƯU Ý: CHUYỂN REPO THÀNH PUBLIC
 
 Cách 1: Chạy web bằng GitHub Pages (Dành cho web tĩnh HTML/CSS/JS)
