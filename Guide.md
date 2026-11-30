@@ -3,7 +3,7 @@
 
 ### php -S localhost:8000 -t Project1_LandingPage
 
-                                                        **CÁCH CHẠY WEB (KHI index.html)**
+                                                        ** CÁCH CHẠY WEB (KHI index.html) **
 
 -> LƯU Ý: CHUYỂN REPO THÀNH PUBLIC
 
@@ -20,7 +20,7 @@
 • Tích chọn GitHub Pages: Tích vào ô Use your GitHub Pages website rồi bấm Save changes để lần sau chỉ cần bấm vào link đó là mở được web ngay.
 
 
-                                                        **CÁCH CHẠY WEB (KHI index.php)**
+                                                        ** CÁCH CHẠY WEB (KHI index.php) **
 
 
 ## Cách 1: Chạy trực tiếp trên trình duyệt bằng GitHub Codespaces (Dùng để code và test nhanh)
@@ -44,7 +44,7 @@ Hãy thận trọng khi sử dụng mã.
 	• Render hoặc Railway: Cho phép kết nối trực tiếp với tài khoản GitHub của bạn; mỗi lần bạn cập nhật code lên GitHub, trang web sẽ tự động cập nhật theo.
 
 
-                                                        **TẮT CODESPACES**
+                                                        ** TẮT CODESPACES **
 
 
 ## Cách 1: Tắt ngay bên trong màn hình làm việc Codespaces (Nhanh nhất)
