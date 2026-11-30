@@ -41,3 +41,21 @@ Cách 2: Đưa web PHP lên mạng miễn phí vĩnh viễn (Hosting miễn phí
 • Các nền tảng hỗ trợ PHP + MySQL miễn phí tốt nhất:
 	• InfinityFree hoặc 000webhost: Cho phép tạo hosting chạy PHP và cơ sở dữ liệu MySQL hoàn toàn miễn phí. Bạn chỉ cần tải code từ GitHub về dạng file .zip rồi upload lên trình quản lý file của họ là chạy ngay.
 	• Render hoặc Railway: Cho phép kết nối trực tiếp với tài khoản GitHub của bạn; mỗi lần bạn cập nhật code lên GitHub, trang web sẽ tự động cập nhật theo.
+
+
+                                                        TẮT CODESPACES
+
+
+Cách 1: Tắt ngay bên trong màn hình làm việc Codespaces (Nhanh nhất)
+
+• Bước 1: Nhìn xuống góc dưới cùng bên trái của giao diện VS Code Web, bấm vào ô màu xanh lá/xanh dương có chữ Codespaces (kèm tên máy ảo).
+• Bước 2: Một bảng menu sẽ trượt xuống ở giữa phía trên màn hình, bạn tìm và bấm vào dòng Stop Current Codespace.
+• Bước 3: Đợi vài giây để máy ảo dừng lại hẳn rồi mới đóng tab trình duyệt.
+
+Cách 2: Tắt từ trang quản lý chung của GitHub (Khi đã lỡ đóng tab)
+
+• Bước 1: Truy cập vào đường dẫn quản lý Codespaces của GitHub tại ://github.com (hoặc bấm vào biểu tượng 3 dấu gạch ngang góc trên bên trái GitHub -> chọn Codespaces).
+• Bước 2: Tìm đến tên Codespace đang có chấm xanh (Active).
+• Bước 3: Bấm vào biểu tượng dấu ba chấm (...) ở bên phải dòng đó và chọn Stop codespace (nếu không dùng nữa thì chọn Delete để xóa hẳn cho gọn).
+
+
