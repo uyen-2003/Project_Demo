@@ -1,1 +1,18 @@
 Để kết nối GitHub với VS Code bản Web (vscode.dev hoặc github.dev), bạn chỉ cần mở repository của mình trên GitHub rồi nhấn phím dấu chấm . trên bàn phím (hoặc đổi .com thành .dev trên thanh địa chỉ).
+
+
+
+
+                                                        CÁCH CHẠY WEB
+
+Cách 1: Chạy web bằng GitHub Pages (Dành cho web tĩnh HTML/CSS/JS)
+
+• Bước 1: Mở repository của bạn trên GitHub, bấm vào tab Settings ở thanh công cụ trên cùng.
+• Bước 2: Nhìn menu bên trái, kéo xuống tìm và bấm vào mục Pages.
+• Bước 3: Ở mục Branch, bấm chọn nhánh chứa code (thường là main), giữ nguyên thư mục / (root) rồi bấm nút Save.
+• Bước 4: Đợi khoảng 1 đến 2 phút rồi tải lại trang, GitHub sẽ hiện ra đường link trang web của bạn (dạng https://github.io).
+
+Cách 2: Đưa link web trực tiếp vào trang chủ Repo cho dễ bấm
+
+• Gắn link vào phần About: Quay lại tab <> Code, bấm vào biểu tượng bánh răng ở góc phải mục About.
+• Tích chọn GitHub Pages: Tích vào ô Use your GitHub Pages website rồi bấm Save changes để lần sau chỉ cần bấm vào link đó là mở được web ngay.
