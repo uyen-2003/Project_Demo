@@ -3,7 +3,8 @@
 
 
 
-                                                        CÁCH CHẠY WEB
+                                                        CÁCH CHẠY WEB (KHI index.html)
+-> LƯU Ý: CHUYỂN REPO THÀNH PUBLIC
 
 Cách 1: Chạy web bằng GitHub Pages (Dành cho web tĩnh HTML/CSS/JS)
 
@@ -16,3 +17,27 @@ Cách 2: Đưa link web trực tiếp vào trang chủ Repo cho dễ bấm
 
 • Gắn link vào phần About: Quay lại tab <> Code, bấm vào biểu tượng bánh răng ở góc phải mục About.
 • Tích chọn GitHub Pages: Tích vào ô Use your GitHub Pages website rồi bấm Save changes để lần sau chỉ cần bấm vào link đó là mở được web ngay.
+
+
+                                                        CÁCH CHẠY WEB (KHI index.php)
+
+
+Cách 1: Chạy trực tiếp trên trình duyệt bằng GitHub Codespaces (Dùng để code và test nhanh)
+
+• Cách hoạt động: GitHub cung cấp cho bạn một máy tính ảo (đám mây) có cài sẵn PHP và VS Code ngay trên trình duyệt.
+• Các bước thực hiện:
+	• Quay lại trang chính của repository Project_Demo (tab <> Code).
+	• Bấm nút màu xanh lá <> Code -> chuyển sang tab Codespaces -> bấm Create codespace on Demo_Pro1 (hoặc nhánh main).
+	• Đợi khoảng 30 giây để giao diện VS Code mở ra. Bấm tổ hợp phím Ctrl +  ` (dấu huyền cạnh số 1) để mở cửa sổ Terminal ở bên dưới.
+	• Gõ lệnh sau rồi nhấn Enter để bật máy chủ PHP:bash
+php -S localhost:8000
+Hãy thận trọng khi sử dụng mã.
+	• Nếu file index.php nằm trong thư mục con (ví dụ thư mục web1), bạn gõ: php -S localhost:8000 -t web1.
+	• Bấm vào nút Open in Browser hiện lên ở góc dưới bên phải màn hình để xem trang web PHP chạy thực tế.
+
+Cách 2: Đưa web PHP lên mạng miễn phí vĩnh viễn (Hosting miễn phí)
+
+• Khi nào nên dùng: Khi bạn muốn có một đường link chính thức gửi cho bạn bè, giảng viên hoặc nhà tuyển dụng xem bất cứ lúc nào mà không cần tự bật server.
+• Các nền tảng hỗ trợ PHP + MySQL miễn phí tốt nhất:
+	• InfinityFree hoặc 000webhost: Cho phép tạo hosting chạy PHP và cơ sở dữ liệu MySQL hoàn toàn miễn phí. Bạn chỉ cần tải code từ GitHub về dạng file .zip rồi upload lên trình quản lý file của họ là chạy ngay.
+	• Render hoặc Railway: Cho phép kết nối trực tiếp với tài khoản GitHub của bạn; mỗi lần bạn cập nhật code lên GitHub, trang web sẽ tự động cập nhật theo.
