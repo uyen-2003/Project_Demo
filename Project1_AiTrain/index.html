@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tâm Uyên — Software Engineer portfolio. Projects, skills and contact information.">
+  <title>Tâm Uyên | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Tâm Uyên home">
+        <span class="brand-mark">TU</span>
+        <span class="brand-copy"><strong>TÂM UYÊN</strong><small>SOFTWARE ENGINEER</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a><a href="#about">About</a>
+        <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-outline cv-link" href="assets/cv.pdf" download>↓ <span>Download CV</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="availability"><i></i> AVAILABLE FOR OPPORTUNITIES</span>
+          <p class="eyebrow">HELLO, I'M TÂM UYÊN</p>
+          <h1>Building <span>Digital Experiences</span> That Matter.</h1>
+          <p class="hero-desc">I'm a Software Engineer focused on building clean, functional and user-friendly web applications. I enjoy turning ideas into practical digital products.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">&lt;/&gt; View My Work <b>→</b></a>
+            <a class="btn btn-outline" href="#contact">✉ Contact Me</a>
+          </div>
+          <div class="quick-stats">
+            <div><strong>03+</strong><span>Projects</span></div>
+            <div><strong>08+</strong><span>Technologies</span></div>
+            <div><strong>∞</strong><span>Always Learning</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative code editor illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="code-window">
+            <div class="window-bar"><i></i><i></i><i></i><span>developer.js</span></div>
+            <pre><span class="code-purple">const</span> developer = {
+  name: <span class="code-yellow">"Tâm Uyên"</span>,
+  role: <span class="code-yellow">"Software Engineer"</span>,
+  passion: <span class="code-yellow">"Building Better Web"</span>,
+  skills: [<span class="code-yellow">"HTML"</span>, <span class="code-yellow">"CSS"</span>,
+           <span class="code-yellow">"JavaScript"</span>],
+  goal: <span class="code-yellow">"Grow and Contribute"</span>
+};
+
+<span class="code-purple">console</span>.log(<span class="code-yellow">"Let's build something great!"</span>);</pre>
+          </div>
+          <div class="code-symbol">&lt;/&gt;</div>
+          <span class="spark spark-a"></span><span class="spark spark-b"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-card">
+        <div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curious mind.<br><span>Thoughtful builder.</span></h2></div>
+        <p>I’m a recent Information Technology graduate with a foundation in web development and database systems. I’m continuously improving my frontend and backend skills through hands-on projects, and I value readable code, steady learning and solving real problems.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading"><span></span><h2>Technical <em>Expertise</em></h2><span></span></div>
+        <div class="skill-grid">
+          <div class="skill"><b class="html">5</b><span>HTML5</span></div>
+          <div class="skill"><b class="css">3</b><span>CSS3</span></div>
+          <div class="skill"><b class="js">JS</b><span>JavaScript</span></div>
+          <div class="skill"><b class="react">⚛</b><span>ReactJS</span></div>
+          <div class="skill"><b class="php">php</b><span>PHP</span></div>
+          <div class="skill"><b class="csharp">C#</b><span>C#</span></div>
+          <div class="skill"><b class="sql">▥</b><span>SQL Server</span></div>
+          <div class="skill"><b class="git">◆</b><span>Git</span></div>
+        </div>
+        <p class="skill-note">Also familiar with C, C++, Java, Node.js fundamentals and REST APIs.</p>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-heading"><span></span><h2>Featured <em>Projects</em></h2><span></span></div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-visual shop-visual"><span class="visual-label">WEB APP</span><div class="mock-shop"><div class="mock-top"></div><div class="mock-products"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+            <div class="project-content"><h3>MyShop – E-Commerce</h3><p>A responsive online store concept with product browsing, product details and a session-based shopping cart.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>HTML/CSS</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">↗ View on GitHub</a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual payment-visual"><span class="visual-label">WEB APP</span><div class="dashboard"><div class="dash-side"></div><div class="dash-main"><i></i><i></i><i></i><b></b></div></div></div>
+            <div class="project-content"><h3>Supermarket Payment Management</h3><p>A concept for managing supermarket transactions, with a focus on a clear checkout flow and QR/barcode payment.</p><div class="tags"><span>ReactJS</span><span>SQL</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">↗ View on GitHub</a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual bird-visual"><span class="visual-label">WEBSITE</span><div class="bird-art">⌂<small>Bird Nest Equipment</small></div></div>
+            <div class="project-content"><h3>Bird Nest Equipment Website</h3><p>A PHP MVC coursework project for presenting products and building a simple shopping experience.</p><div class="tags"><span>PHP</span><span>MVC</span><span>Bootstrap</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">↗ View on GitHub</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-card">
+        <div><p class="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's work <span>together!</span></h2><p>I'm open to learning opportunities, collaboration and entry-level Software Engineer roles.</p></div>
+        <div class="contact-actions">
+          <a href="mailto:your.email@example.com">✉ your.email@example.com</a>
+          <a href="https://github.com/your-username" target="_blank" rel="noreferrer">⌘ github.com/your-username</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">in LinkedIn profile</a>
+          <a class="btn btn-primary" href="mailto:your.email@example.com">Get in Touch →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-wrap"><span>© <span id="year"></span> Tâm Uyên. Built with care.</span><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>

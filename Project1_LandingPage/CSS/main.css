@@ -1,0 +1,81 @@
+/* HERO SECTION */
+.section-hero {
+    min-height: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 100px;
+
+    padding: 60px 8%;
+
+    background-color: #050d1c;
+    color: white;
+}
+
+/* LEFT CONTENT */
+.hero-content{
+    flex:1;
+    max-width: 400px;
+}
+
+.hero-subtitle{
+    color:rgb(204, 235, 118);
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h1{
+    font-size: 50px;
+    line-height: 1.2;
+    margin:40px;
+}
+
+.hero-content h1 span{
+    color:#168cff;
+}
+
+.hero-dexcription{
+    font-size: 15px;
+    color:rgb(42, 98, 133);
+    line-height: 1.8;
+}
+
+            /*button*/
+.btn-primary,
+.btn-contact{
+    width: 50px;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    margin: 0 10px;
+}
+
+.btn-primary{
+    background-color: #168cff;
+}
+
+.btn-contact{
+    background-color: #41cae6;
+}
+
+/* RIGHTCONTENT */
+.hero-image{
+    flex:1;
+    display: flex;
+    justify-content: center;
+    align-items: center;      /* Căn giữa ảnh theo chiều dọc */
+    border: 2px solid #168cff;
+    border-radius: 50px;
+    overflow:hidden;     /*bo góc ảnh*/
+    max-width: 400px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* Đổi từ contain sang cover để ảnh phủ kín khung, không bị viền trắng thừa */
+    display: block;          /* Loại bỏ khoảng trắng nhỏ mặc định dưới chân thẻ img */
+}
