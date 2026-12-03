@@ -1,15 +1,12 @@
-.container-footer{
-    background:rgb(77, 75, 67);
-    padding: 20px 50px 20px 50px;
+.container-footer {
+    background: rgb(77, 75, 67);
+    padding: 20px 50px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
 }
-.text{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.text p{
+
+.container-footer .text {
     color: white;
+    margin: 0;
 }
