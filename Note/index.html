@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài liệu</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; }
+    pre { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <pre id="noi-dung">Đang tải nội dung...</pre>
+
+  <script>
+    fetch('tailieu.txt')
+      .then(response => {
+        if (!response.ok) throw new Error('Không tìm thấy file tailieu.txt');
+        return response.text();
+      })
+      .then(text => {
+        document.getElementById('noi-dung').textContent = text;
+      })
+      .catch(error => {
+        document.getElementById('noi-dung').textContent = 'Lỗi: ' + error.message;
+      });
+  </script>
+</body>
+</html>
