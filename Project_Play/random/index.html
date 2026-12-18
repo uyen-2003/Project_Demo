@@ -408,3 +408,55 @@ Gà rán</textarea>
         drawWheel();
 
         if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          currentAngle %= Math.PI * 2;
+          const arc = (Math.PI * 2) / items.length;
+          const normalizedAngle = (Math.PI * 2 - currentAngle) % (Math.PI * 2);
+          lastWinnerIndex = Math.floor(normalizedAngle / arc) % items.length;
+          const winnerName = items[lastWinnerIndex];
+          resultBox.textContent = "🎉 Kết quả: " + winnerName;
+          const timeStr = new Date().toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      history.unshift({ name: winnerName, time: timeStr });
+      renderHistory();
+      isSpinning = false;
+      spinBtn.disabled = false;
+}
+}
+requestAnimationFrame(animate);
+}
+itemsInput.addEventListener("input", () => {
+lastWinnerIndex = -1;
+drawWheel();
+});
+spinBtn.addEventListener("click", spin);
+shuffleBtn.addEventListener("click", () => {
+if (isSpinning) return;
+const list = getItems();
+for (let i = list.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[list[i], list[j]] = [list[j], list[i]];
+}
+itemsInput.value = list.join("\n");
+lastWinnerIndex = -1;
+drawWheel();
+});
+clearWinnerBtn.addEventListener("click", () => {
+if (isSpinning || lastWinnerIndex === -1) return;
+const list = getItems();
+list.splice(lastWinnerIndex, 1);
+itemsInput.value = list.join("\n");
+lastWinnerIndex = -1;
+resultBox.textContent = "Đã xóa mục vừa trúng!";
+drawWheel();
+});
+clearHistoryBtn.addEventListener("click", () => {
+if (isSpinning) return;
+history = [];
+renderHistory();
+});
+drawWheel();
