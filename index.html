@@ -21,13 +21,20 @@
       padding: 20px;
     }
 
+    .wrapper {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+      max-width: 840px;
+      align-items: stretch;
+    }
+
     .container {
       background: #ffffff;
       padding: 36px 28px;
       border-radius: 20px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      width: 100%;
-      max-width: 400px;
+      flex: 1;
       text-align: center;
     }
 
@@ -67,37 +74,46 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
     }
 
-    /* Màu đặc trưng từng ứng dụng */
-    .canva {
-      background: linear-gradient(90deg, #00c4cc, #7d2ae8);
-    }
+    /* Màu đặc trưng từng ứng dụng - Khung 1 */
+    .canva { background: linear-gradient(90deg, #00c4cc, #7d2ae8); }
+    .wps { background: linear-gradient(90deg, #ff512f, #dd2476); }
+    .capcut { background: #111827; }
 
-    .wps {
-      background: linear-gradient(90deg, #ff512f, #dd2476);
-    }
+    /* Màu đặc trưng từng ứng dụng - Khung 2 */
+    .drive { background: linear-gradient(90deg, #34a853, #0f9d58); }
+    .gmail { background: linear-gradient(90deg, #ea4335, #c5221f); }
+    .chatgpt { background: linear-gradient(90deg, #10a37f, #1a7f64); }
 
-    .capcut {
-      background: #111827;
+    @media (max-width: 720px) {
+      .wrapper {
+        flex-direction: column;
+        max-width: 400px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Truy cập nhanh</h1>
-    <p>Chọn công cụ bạn muốn mở</p>
+  <div class="wrapper">
+    <!-- Khung 1 -->
+    <div class="container">
+      <h1>Truy cập nhanh</h1>
+      <p>Chọn công cụ bạn muốn mở</p>
+      <div class="link-list">
+        <a href="https://canva.com" target="_blank" rel="noopener noreferrer" class="btn canva">Mở Canva</a>
+        <a href="https://wps.com" target="_blank" rel="noopener noreferrer" class="btn wps">Mở WPS Office</a>
+        <a href="https://capcut.com" target="_blank" rel="noopener noreferrer" class="btn capcut">Mở CapCut</a>
+      </div>
+    </div>
 
-    <div class="link-list">
-      <a href="https://canva.com" target="_blank" rel="noopener noreferrer" class="btn canva">
-        Mở Canva
-      </a>
-
-      <a href="https://wps.com" target="_blank" rel="noopener noreferrer" class="btn wps">
-        Mở WPS Office
-      </a>
-
-      <a href="https://capcut.com" target="_blank" rel="noopener noreferrer" class="btn capcut">
-        Mở CapCut
-      </a>
+    <!-- Khung 2 -->
+    <div class="container">
+      <h1>Tiện ích khác</h1>
+      <p>Chọn dịch vụ bạn muốn mở</p>
+      <div class="link-list">
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn drive">Mở Google Drive</a>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn gmail">Mở Gmail</a>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="btn chatgpt">Mở ChatGPT</a>
+      </div>
     </div>
   </div>
 </body>
