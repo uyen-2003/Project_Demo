@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vòng Quay Random</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+      max-width: 820px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wheel-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    /* Mũi tên chỉ kết quả bên phải */
+    .pointer {
+      position: absolute;
+      top: 50%;
+      right: -14px;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 16px solid transparent;
+      border-bottom: 16px solid transparent;
+      border-right: 28px solid #ef4444;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .spin-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: #111827;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.2s;
+      z-index: 5;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      background: #374151;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      margin-top: 18px;
+      min-height: 44px;
+      padding: 10px 18px;
+      background: #f3f4f6;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+      text-align: center;
+      width: 100%;
+    }
+
+    .controls h2 {
+      font-size: 20px;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .controls p {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 220px;
+      padding: 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #4f46e5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #1f2937;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="wheel-area">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="400" height="400"></canvas>
+        <button id="spinBtn" class="spin-btn">QUAY</button>
+      </div>
+      <div id="result" class="result-box">Bấm "QUAY" để bắt đầu!</div>
+    </div>
+
+    <div class="controls">
+      <h2>Danh sách lựa chọn</h2>
+      <p>Nhập mỗi mục một dòng, vòng quay sẽ tự động cập nhật:</p>
+      <textarea id="itemsInput">Trà sữa
+Cơm tấm
+Bún bò Huế
+Phở bò
+Bánh mì
+Gà rán</textarea>
+      <div class="actions">
+        <button class="btn-secondary" id="shuffleBtn">Trộn ngẫu nhiên</button>
+        <button class="btn-secondary" id="clearWinnerBtn">Xóa kết quả vừa trúng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const itemsInput = document.getElementById("itemsInput");
+    const resultBox = document.getElementById("result");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const clearWinnerBtn = document.getElementById("clearWinnerBtn");
+
+    const colors = [
+      "#6366f1", "#ec4899", "#f59e0b", "#10b981",
+      "#3b82f6", "#8b5cf6", "#ef4444", "#14b8a6"
+    ];
+
+    let items = [];
+    let currentAngle = 0;
+    let isSpinning = false;
+    let lastWinnerIndex = -1;
+
+    function getItems() {
+      return itemsInput.value
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+    }
+
+    function drawWheel() {
+      items = getItems();
+      const total = items.length;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 6;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (total === 0) {
+        ctx.fillStyle = "#e5e7eb";
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      const arc = (Math.PI * 2) / total;
+
+      for (let i = 0; i < total; i++) {
+        const startAngle = currentAngle + i * arc;
+        const endAngle = startAngle + arc;
+
+        // Vẽ từng miếng bánh
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        // Vẽ chữ
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 16px sans-serif";
+        const label = items[i].length > 16 ? items[i].slice(0, 15) + "…" : items[i];
+        ctx.fillText(label, radius - 18, 6);
+        ctx.restore();
+      }
+    }
+
+    function spin() {
+      if (isSpinning || items.length < 2) {
+        if (items.length < 2) {
+          resultBox.textContent = "Vui lòng nhập ít nhất 2 lựa chọn!";
+        }
+        return;
+      }
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      resultBox.textContent = "Đang quay...";
+
+      const extraSpins = 5 + Math.random() * 5; // 5 đến 10 vòng
+      const targetAngle = currentAngle + extraSpins * Math.PI * 2;
+      const duration = 4000; // 4 giây
+      const startTime = performance.now();
+      const startAngle = currentAngle;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Hiệu ứng chậm dần đều (ease-out cubic)
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
+
+        drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          currentAngle %= Math.PI * 2;
+          const arc = (Math.PI * 2) / items.length;
+          // Mũi tên nằm ở góc 0 rad (bên phải)
+          const normalizedAngle = (Math.PI * 2 - currentAngle) % (Math.PI * 2);
+          lastWinnerIndex = Math.floor(normalizedAngle / arc) % items.length;
+
+          resultBox.textContent = "🎉 Kết quả: " + items[lastWinnerIndex];
+          isSpinning = false;
+          spinBtn.disabled = false;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    itemsInput.addEventListener("input", () => {
+      lastWinnerIndex = -1;
+      drawWheel();
+    });
+
+    spinBtn.addEventListener("click", spin);
+
+    shuffleBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      const list = getItems();
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      itemsInput.value = list.join("\n");
+      lastWinnerIndex = -1;
+      drawWheel();
+    });
+
+    clearWinnerBtn.addEventListener("click", () => {
+      if (isSpinning || lastWinnerIndex === -1) return;
+      const list = getItems();
+      list.splice(lastWinnerIndex, 1);
+      itemsInput.value = list.join("\n");
+      lastWinnerIndex = -1;
+      resultBox.textContent = "Đã xóa mục vừa trúng!";
+      drawWheel();
+    });
+
+    drawWheel();
+  </script>
+</body>
+</html>
